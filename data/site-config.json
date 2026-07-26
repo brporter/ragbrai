@@ -1,0 +1,43 @@
+{
+  "// about": "Configuration for the SiteBuilder preprocessor and the map frontend.",
+
+  "// colors": "Per-year map/legend color, derived from that year's RAGBRAI logo.",
+  "colors": {
+    "2019": "#C0392B",
+    "2022": "#17A2B8",
+    "2023": "#D4AF37",
+    "2025": "#1F6FEB",
+    "2026": "#2E9E44"
+  },
+
+  "// editionNames": "Display names shown in the legend.",
+  "editionNames": {
+    "2019": "RAGBRAI XLVII",
+    "2022": "RAGBRAI XLIX",
+    "2023": "RAGBRAI L",
+    "2025": "RAGBRAI LII",
+    "2026": "RAGBRAI LIII"
+  },
+
+  "// townRadiusMiles": "A photo within this distance of a town attaches to that town's marker instead of getting its own.",
+  "townRadiusMiles": 0.9,
+
+  "// clusterRadiusMiles": "Non-town photos within this distance of each other are consolidated into one marker.",
+  "clusterRadiusMiles": 1.0,
+
+  "// thumbMaxPx": "Longest-edge pixels for gallery thumbnails.",
+  "thumbMaxPx": 480,
+
+  "// largeMaxPx": "Longest-edge pixels for the full gallery view.",
+  "largeMaxPx": 1600,
+
+  "// jpegQuality": "JPEG quality (1-100) for generated web derivatives.",
+  "jpegQuality": 82,
+
+  "// stripExifFromDerivatives": "Remove EXIF (incl. GPS) from the web JPEGs; coordinates live only in ragbrai.json.",
+  "stripExifFromDerivatives": true,
+
+  "// restrictToIowaBounds": "If true, drop photos whose coordinates fall outside this bounding box (privacy / stray shots). Set false to keep everything.",
+  "restrictToIowaBounds": false,
+  "iowaBounds": { "minLat": 40.2, "maxLat": 43.6, "minLng": -96.7, "maxLng": -90.1 }
+}

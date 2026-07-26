@@ -1,0 +1,16 @@
+# .NET build output
+bin/
+obj/
+*.user
+
+# Node / frontend
+web/node_modules/
+web/dist/
+
+# Generated site assets (produced by SiteBuilder from your photo library)
+web/public/data/
+web/public/photos/
+
+# Playwright verification artifacts
+.playwright-mcp/
+*-preview.png

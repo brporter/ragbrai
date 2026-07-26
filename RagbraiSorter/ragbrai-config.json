@@ -1,0 +1,41 @@
+{
+  // ---------------------------------------------------------------------------
+  // RAGBRAI editions. A photo is filed under an edition when the date it was
+  // taken falls on or between "start" and "end" (both inclusive, whole days).
+  //
+  // Dates use ISO format (yyyy-MM-dd). RAGBRAI runs Sunday through Saturday;
+  // the "start" below is the Saturday of the start-town / expo (riders arrive
+  // and camp that evening) and "end" is the final Saturday. Adjust freely.
+  //
+  // NOTE: There was no RAGBRAI in 2020 (cancelled due to COVID-19), so it is
+  // intentionally absent. Add or edit entries here without touching the code.
+  // ---------------------------------------------------------------------------
+  "editions": [
+    { "year": 2019, "name": "RAGBRAI XLVII", "start": "2019-07-20", "end": "2019-07-27" },
+    { "year": 2021, "name": "RAGBRAI XLVIII", "start": "2021-07-24", "end": "2021-07-31" },
+    { "year": 2022, "name": "RAGBRAI XLIX",  "start": "2022-07-23", "end": "2022-07-30" },
+    { "year": 2023, "name": "RAGBRAI L",     "start": "2023-07-22", "end": "2023-07-29" },
+    { "year": 2024, "name": "RAGBRAI LI",    "start": "2024-07-20", "end": "2024-07-27" },
+    { "year": 2025, "name": "RAGBRAI LII",   "start": "2025-07-19", "end": "2025-07-26" },
+    { "year": 2026, "name": "RAGBRAI LIII",  "start": "2026-07-18", "end": "2026-07-25" }
+  ],
+
+  // File extensions that are considered photos (case-insensitive, leading dot).
+  "extensions": [
+    ".heic", ".heif", ".hif",
+    ".jpg", ".jpeg", ".jpe",
+    ".png", ".gif", ".webp", ".bmp",
+    ".tif", ".tiff",
+    ".dng", ".cr2", ".cr3", ".nef", ".nrw",
+    ".arw", ".sr2", ".srf", ".raf", ".orf",
+    ".rw2", ".pef", ".raw", ".3fr"
+  ],
+
+  // When no EXIF/QuickTime capture date can be read, fall back to the file's
+  // last-write timestamp on disk. Set to false to skip files without EXIF dates.
+  "fallbackToFileDate": true,
+
+  // Destination folder name for each edition. "{year}" and "{name}" are
+  // substituted. Folders are created under the output directory.
+  "folderNameFormat": "RAGBRAI_{year}"
+}

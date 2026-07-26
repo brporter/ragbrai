@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Generated build assets (produced by SiteBuilder)
+public/data/
+public/photos/

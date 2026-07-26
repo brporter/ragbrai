@@ -1,0 +1,1410 @@
+{
+  "source": "Assembled from ragbrai.com (+Wayback), news reports, and Wikipedia; coordinates via OSM Nominatim.",
+  "years": {
+    "2019": {
+      "name": "RAGBRAI XLVII",
+      "towns": [
+        {
+          "name": "Council Bluffs",
+          "type": "overnight",
+          "day": 0,
+          "lat": 41.25884,
+          "lng": -95.85195
+        },
+        {
+          "name": "Underwood",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.38725,
+          "lng": -95.67886
+        },
+        {
+          "name": "Neola",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.44913,
+          "lng": -95.61576
+        },
+        {
+          "name": "Minden",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.46671,
+          "lng": -95.54262
+        },
+        {
+          "name": "Avoca",
+          "type": "meeting",
+          "day": 1,
+          "lat": 41.47766,
+          "lng": -95.33949
+        },
+        {
+          "name": "Walnut",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.47726,
+          "lng": -95.22207
+        },
+        {
+          "name": "Marne",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.44911,
+          "lng": -95.11124
+        },
+        {
+          "name": "Atlantic",
+          "type": "overnight",
+          "day": 1,
+          "lat": 41.40369,
+          "lng": -95.01387
+        },
+        {
+          "name": "Wiota",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.40083,
+          "lng": -94.88687
+        },
+        {
+          "name": "Anita",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.44513,
+          "lng": -94.76504
+        },
+        {
+          "name": "Adair",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.50056,
+          "lng": -94.6435
+        },
+        {
+          "name": "Casey",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.50519,
+          "lng": -94.51938
+        },
+        {
+          "name": "Menlo",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.51994,
+          "lng": -94.4048
+        },
+        {
+          "name": "Stuart",
+          "type": "meeting",
+          "day": 2,
+          "lat": 41.50332,
+          "lng": -94.31857
+        },
+        {
+          "name": "Dexter",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.51656,
+          "lng": -94.22824
+        },
+        {
+          "name": "Earlham",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.49144,
+          "lng": -94.12291
+        },
+        {
+          "name": "Winterset",
+          "type": "overnight",
+          "day": 2,
+          "lat": 41.33476,
+          "lng": -94.01357
+        },
+        {
+          "name": "Cumming",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 41.48332,
+          "lng": -93.76244
+        },
+        {
+          "name": "Norwalk",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 41.47555,
+          "lng": -93.67889
+        },
+        {
+          "name": "Indianola",
+          "type": "overnight",
+          "day": 3,
+          "lat": 41.3605,
+          "lng": -93.56133
+        },
+        {
+          "name": "Liberty Center",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 41.20472,
+          "lng": -93.49882
+        },
+        {
+          "name": "Lacona",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 41.19001,
+          "lng": -93.38327
+        },
+        {
+          "name": "Chariton",
+          "type": "meeting",
+          "day": 4,
+          "lat": 41.01472,
+          "lng": -93.30741
+        },
+        {
+          "name": "Millerton",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 40.84949,
+          "lng": -93.30616
+        },
+        {
+          "name": "Bethlehem",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 40.84139,
+          "lng": -93.21215
+        },
+        {
+          "name": "Confidence",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 40.86278,
+          "lng": -93.12548
+        },
+        {
+          "name": "Walnut City",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 40.81234,
+          "lng": -92.94496
+        },
+        {
+          "name": "Mystic",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 40.77767,
+          "lng": -92.94534
+        },
+        {
+          "name": "Centerville",
+          "type": "overnight",
+          "day": 4,
+          "lat": 40.73443,
+          "lng": -92.87421
+        },
+        {
+          "name": "West Grove",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 40.72474,
+          "lng": -92.56032
+        },
+        {
+          "name": "Bloomfield",
+          "type": "meeting",
+          "day": 5,
+          "lat": 40.75116,
+          "lng": -92.41457
+        },
+        {
+          "name": "Troy",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 40.74863,
+          "lng": -92.20268
+        },
+        {
+          "name": "Douds",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 40.83807,
+          "lng": -92.08673
+        },
+        {
+          "name": "Libertyville",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 40.95745,
+          "lng": -92.05144
+        },
+        {
+          "name": "Fairfield",
+          "type": "overnight",
+          "day": 5,
+          "lat": 41.00723,
+          "lng": -91.963
+        },
+        {
+          "name": "Stockport",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 40.85717,
+          "lng": -91.83365
+        },
+        {
+          "name": "Salem",
+          "type": "meeting",
+          "day": 6,
+          "lat": 40.85417,
+          "lng": -91.61931
+        },
+        {
+          "name": "Houghton",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 40.78457,
+          "lng": -91.603
+        },
+        {
+          "name": "Middletown",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 40.82837,
+          "lng": -91.25904
+        },
+        {
+          "name": "Burlington",
+          "type": "overnight",
+          "day": 6,
+          "lat": 40.81269,
+          "lng": -91.10202
+        },
+        {
+          "name": "Middletown",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 40.82837,
+          "lng": -91.25904
+        },
+        {
+          "name": "Denmark",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 40.74192,
+          "lng": -91.33523
+        },
+        {
+          "name": "West Point",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 40.71734,
+          "lng": -91.45301
+        },
+        {
+          "name": "Franklin",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 40.66868,
+          "lng": -91.51177
+        },
+        {
+          "name": "Donnellson",
+          "type": "meeting",
+          "day": 7,
+          "lat": 40.64282,
+          "lng": -91.5646
+        },
+        {
+          "name": "Montrose",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 40.53215,
+          "lng": -91.41488
+        },
+        {
+          "name": "Keokuk",
+          "type": "overnight",
+          "day": 7,
+          "lat": 40.39734,
+          "lng": -91.3852
+        }
+      ]
+    },
+    "2022": {
+      "name": "RAGBRAI XLIX",
+      "towns": [
+        {
+          "name": "Sergeant Bluff",
+          "type": "overnight",
+          "day": 0,
+          "lat": 42.40392,
+          "lng": -96.35898
+        },
+        {
+          "name": "Bronson",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 42.40963,
+          "lng": -96.21237
+        },
+        {
+          "name": "Anthon",
+          "type": "meeting",
+          "day": 1,
+          "lat": 42.38835,
+          "lng": -95.86651
+        },
+        {
+          "name": "Battle Creek",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 42.31554,
+          "lng": -95.59861
+        },
+        {
+          "name": "Ida Grove",
+          "type": "overnight",
+          "day": 1,
+          "lat": 42.34498,
+          "lng": -95.47136
+        },
+        {
+          "name": "Galva",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 42.50693,
+          "lng": -95.41722
+        },
+        {
+          "name": "Schaller",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 42.49962,
+          "lng": -95.29334
+        },
+        {
+          "name": "Nemaha",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 42.51562,
+          "lng": -95.08824
+        },
+        {
+          "name": "Newell",
+          "type": "meeting",
+          "day": 2,
+          "lat": 42.60557,
+          "lng": -95.00262
+        },
+        {
+          "name": "Fonda",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 42.58137,
+          "lng": -94.84599
+        },
+        {
+          "name": "Pocahontas",
+          "type": "overnight",
+          "day": 2,
+          "lat": 42.73684,
+          "lng": -94.66887
+        },
+        {
+          "name": "Havelock",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 42.83271,
+          "lng": -94.70251
+        },
+        {
+          "name": "Rolfe",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 42.81284,
+          "lng": -94.52774
+        },
+        {
+          "name": "West Bend",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 42.95776,
+          "lng": -94.44502
+        },
+        {
+          "name": "Rodman",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 43.02724,
+          "lng": -94.5261
+        },
+        {
+          "name": "Emmetsburg",
+          "type": "overnight",
+          "day": 3,
+          "lat": 43.11081,
+          "lng": -94.67819
+        },
+        {
+          "name": "Whittemore",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 43.06375,
+          "lng": -94.42321
+        },
+        {
+          "name": "Algona",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 43.06997,
+          "lng": -94.23302
+        },
+        {
+          "name": "Wesley",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 43.08821,
+          "lng": -93.99259
+        },
+        {
+          "name": "Britt",
+          "type": "meeting",
+          "day": 4,
+          "lat": 43.09697,
+          "lng": -93.80193
+        },
+        {
+          "name": "Klemme",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 43.00701,
+          "lng": -93.60221
+        },
+        {
+          "name": "Mason City",
+          "type": "overnight",
+          "day": 4,
+          "lat": 43.15246,
+          "lng": -93.20179
+        },
+        {
+          "name": "Rockford",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 43.05219,
+          "lng": -92.94853
+        },
+        {
+          "name": "Marble Rock",
+          "type": "meeting",
+          "day": 5,
+          "lat": 42.96503,
+          "lng": -92.86843
+        },
+        {
+          "name": "Charles City",
+          "type": "overnight",
+          "day": 5,
+          "lat": 43.06622,
+          "lng": -92.67943
+        },
+        {
+          "name": "Ionia",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 43.03414,
+          "lng": -92.45601
+        },
+        {
+          "name": "New Hampton",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 43.05942,
+          "lng": -92.31812
+        },
+        {
+          "name": "Waucoma",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 43.05589,
+          "lng": -92.0347
+        },
+        {
+          "name": "Lawler",
+          "type": "meeting",
+          "day": 6,
+          "lat": 43.06996,
+          "lng": -92.15057
+        },
+        {
+          "name": "Hawkeye",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 42.93855,
+          "lng": -91.95096
+        },
+        {
+          "name": "West Union",
+          "type": "overnight",
+          "day": 6,
+          "lat": 42.96242,
+          "lng": -91.80766
+        },
+        {
+          "name": "Elgin",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.95748,
+          "lng": -91.62976
+        },
+        {
+          "name": "Gunder",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.97165,
+          "lng": -91.5132
+        },
+        {
+          "name": "Postville",
+          "type": "meeting",
+          "day": 7,
+          "lat": 43.08659,
+          "lng": -91.56848
+        },
+        {
+          "name": "Waukon",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 43.26942,
+          "lng": -91.47579
+        },
+        {
+          "name": "Lansing",
+          "type": "overnight",
+          "day": 7,
+          "lat": 43.36206,
+          "lng": -91.21564
+        }
+      ]
+    },
+    "2023": {
+      "name": "RAGBRAI L",
+      "towns": [
+        {
+          "name": "Sioux City",
+          "type": "overnight",
+          "day": 0,
+          "lat": 42.49668,
+          "lng": -96.40588
+        },
+        {
+          "name": "Kingsley",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 42.58823,
+          "lng": -95.96725
+        },
+        {
+          "name": "Washta",
+          "type": "meeting",
+          "day": 1,
+          "lat": 42.57562,
+          "lng": -95.71711
+        },
+        {
+          "name": "Quimby",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 42.63023,
+          "lng": -95.64195
+        },
+        {
+          "name": "Storm Lake",
+          "type": "overnight",
+          "day": 1,
+          "lat": 42.64528,
+          "lng": -95.19927
+        },
+        {
+          "name": "Early",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 42.46134,
+          "lng": -95.15231
+        },
+        {
+          "name": "Lake View",
+          "type": "meeting",
+          "day": 2,
+          "lat": 42.30692,
+          "lng": -95.05109
+        },
+        {
+          "name": "Breda",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 42.18164,
+          "lng": -94.97705
+        },
+        {
+          "name": "Mount Carmel",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 42.15248,
+          "lng": -94.9086
+        },
+        {
+          "name": "Carroll",
+          "type": "overnight",
+          "day": 2,
+          "lat": 42.06511,
+          "lng": -94.86661
+        },
+        {
+          "name": "Glidden",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 42.05693,
+          "lng": -94.72887
+        },
+        {
+          "name": "Jefferson",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 42.01606,
+          "lng": -94.37411
+        },
+        {
+          "name": "Rippey",
+          "type": "meeting",
+          "day": 3,
+          "lat": 41.93456,
+          "lng": -94.2008
+        },
+        {
+          "name": "Luther",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 41.96749,
+          "lng": -93.81666
+        },
+        {
+          "name": "Ames",
+          "type": "overnight",
+          "day": 3,
+          "lat": 42.02676,
+          "lng": -93.61704
+        },
+        {
+          "name": "Slater",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 41.88241,
+          "lng": -93.68368
+        },
+        {
+          "name": "Madrid",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 41.87665,
+          "lng": -93.82328
+        },
+        {
+          "name": "Polk City",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 41.77126,
+          "lng": -93.71374
+        },
+        {
+          "name": "Ankeny",
+          "type": "meeting",
+          "day": 4,
+          "lat": 41.73208,
+          "lng": -93.60509
+        },
+        {
+          "name": "Des Moines",
+          "type": "overnight",
+          "day": 4,
+          "lat": 41.58687,
+          "lng": -93.62495
+        },
+        {
+          "name": "Altoona",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 41.64373,
+          "lng": -93.4696
+        },
+        {
+          "name": "Mitchellville",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 41.6685,
+          "lng": -93.3578
+        },
+        {
+          "name": "Colfax",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 41.67772,
+          "lng": -93.24523
+        },
+        {
+          "name": "Newton",
+          "type": "meeting",
+          "day": 5,
+          "lat": 41.69971,
+          "lng": -93.05389
+        },
+        {
+          "name": "Kellogg",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 41.71768,
+          "lng": -92.90735
+        },
+        {
+          "name": "Grinnell",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 41.74302,
+          "lng": -92.72396
+        },
+        {
+          "name": "Tama-Toledo",
+          "type": "overnight",
+          "day": 5,
+          "lat": 41.9626,
+          "lng": -92.57928
+        },
+        {
+          "name": "Chelsea",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 41.91874,
+          "lng": -92.39424
+        },
+        {
+          "name": "Belle Plaine",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 41.89692,
+          "lng": -92.27732
+        },
+        {
+          "name": "Marengo",
+          "type": "meeting",
+          "day": 6,
+          "lat": 41.8001,
+          "lng": -92.06938
+        },
+        {
+          "name": "Amana",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 41.80001,
+          "lng": -91.87073
+        },
+        {
+          "name": "Oxford",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 41.72336,
+          "lng": -91.79074
+        },
+        {
+          "name": "Coralville",
+          "type": "overnight",
+          "day": 6,
+          "lat": 41.676,
+          "lng": -91.5807
+        },
+        {
+          "name": "Iowa City",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 41.66126,
+          "lng": -91.52991
+        },
+        {
+          "name": "West Liberty",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 41.57002,
+          "lng": -91.26377
+        },
+        {
+          "name": "Muscatine",
+          "type": "meeting",
+          "day": 7,
+          "lat": 41.42461,
+          "lng": -91.04365
+        },
+        {
+          "name": "Montpelier",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 41.4592,
+          "lng": -90.80709
+        },
+        {
+          "name": "Buffalo",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 41.45801,
+          "lng": -90.71716
+        },
+        {
+          "name": "Davenport",
+          "type": "overnight",
+          "day": 7,
+          "lat": 41.52247,
+          "lng": -90.57564
+        }
+      ]
+    },
+    "2025": {
+      "name": "RAGBRAI LII",
+      "towns": [
+        {
+          "name": "Orange City",
+          "type": "overnight",
+          "day": 0,
+          "lat": 43.00724,
+          "lng": -96.05831
+        },
+        {
+          "name": "Granville",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 42.98525,
+          "lng": -95.87414
+        },
+        {
+          "name": "Primghar",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 43.08692,
+          "lng": -95.62723
+        },
+        {
+          "name": "Hartley",
+          "type": "meeting",
+          "day": 1,
+          "lat": 43.18002,
+          "lng": -95.47696
+        },
+        {
+          "name": "May City",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 43.3208,
+          "lng": -95.47445
+        },
+        {
+          "name": "Milford",
+          "type": "overnight",
+          "day": 1,
+          "lat": 43.32396,
+          "lng": -95.1508
+        },
+        {
+          "name": "Wahpeton",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 43.36615,
+          "lng": -95.17144
+        },
+        {
+          "name": "Brown Park",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 43.52434,
+          "lng": -95.10887
+        },
+        {
+          "name": "Superior",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 43.43132,
+          "lng": -94.94644
+        },
+        {
+          "name": "Estherville",
+          "type": "overnight",
+          "day": 2,
+          "lat": 43.40266,
+          "lng": -94.83636
+        },
+        {
+          "name": "Armstrong",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 43.39616,
+          "lng": -94.48014
+        },
+        {
+          "name": "Swea City",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 43.38479,
+          "lng": -94.30967
+        },
+        {
+          "name": "Bancroft",
+          "type": "meeting",
+          "day": 3,
+          "lat": 43.29302,
+          "lng": -94.21822
+        },
+        {
+          "name": "Titonka",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 43.23691,
+          "lng": -94.04134
+        },
+        {
+          "name": "Woden",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 43.23111,
+          "lng": -93.90914
+        },
+        {
+          "name": "Crystal Lake",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 43.22324,
+          "lng": -93.79166
+        },
+        {
+          "name": "Forest City",
+          "type": "overnight",
+          "day": 3,
+          "lat": 43.26267,
+          "lng": -93.63767
+        },
+        {
+          "name": "Ventura",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 43.12663,
+          "lng": -93.4779
+        },
+        {
+          "name": "Meservey",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 42.91202,
+          "lng": -93.47805
+        },
+        {
+          "name": "Alexander",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 42.80605,
+          "lng": -93.47657
+        },
+        {
+          "name": "Latimer",
+          "type": "meeting",
+          "day": 4,
+          "lat": 42.76359,
+          "lng": -93.36876
+        },
+        {
+          "name": "Coulter",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 42.73687,
+          "lng": -93.36983
+        },
+        {
+          "name": "Iowa Falls",
+          "type": "overnight",
+          "day": 4,
+          "lat": 42.52079,
+          "lng": -93.26476
+        },
+        {
+          "name": "Ackley",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.55395,
+          "lng": -93.05268
+        },
+        {
+          "name": "Aplington",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.58405,
+          "lng": -92.88376
+        },
+        {
+          "name": "Parkersburg",
+          "type": "meeting",
+          "day": 5,
+          "lat": 42.57556,
+          "lng": -92.78704
+        },
+        {
+          "name": "New Hartford",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.56693,
+          "lng": -92.62214
+        },
+        {
+          "name": "Cedar Falls",
+          "type": "overnight",
+          "day": 5,
+          "lat": 42.53618,
+          "lng": -92.44776
+        },
+        {
+          "name": "Dunkerton",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 42.57185,
+          "lng": -92.16177
+        },
+        {
+          "name": "Fairbank",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 42.63921,
+          "lng": -92.04888
+        },
+        {
+          "name": "Oelwein",
+          "type": "overnight",
+          "day": 6,
+          "lat": 42.67787,
+          "lng": -91.91451
+        },
+        {
+          "name": "Stanley",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.64279,
+          "lng": -91.8116
+        },
+        {
+          "name": "Aurora",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.61887,
+          "lng": -91.7285
+        },
+        {
+          "name": "Lamont",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.59852,
+          "lng": -91.64179
+        },
+        {
+          "name": "Dundee",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.57906,
+          "lng": -91.54685
+        },
+        {
+          "name": "Edgewood",
+          "type": "meeting",
+          "day": 7,
+          "lat": 42.64449,
+          "lng": -91.40111
+        },
+        {
+          "name": "Garber",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.74208,
+          "lng": -91.26214
+        },
+        {
+          "name": "Guttenberg",
+          "type": "overnight",
+          "day": 7,
+          "lat": 42.78582,
+          "lng": -91.09957
+        }
+      ]
+    },
+    "2026": {
+      "name": "RAGBRAI LIII",
+      "towns": [
+        {
+          "name": "Onawa",
+          "type": "overnight",
+          "day": 0,
+          "lat": 42.02683,
+          "lng": -96.09746
+        },
+        {
+          "name": "Turin",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 42.01943,
+          "lng": -95.96669
+        },
+        {
+          "name": "Soldier",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.98502,
+          "lng": -95.77944
+        },
+        {
+          "name": "Dunlap",
+          "type": "meeting",
+          "day": 1,
+          "lat": 41.85419,
+          "lng": -95.60061
+        },
+        {
+          "name": "Earling",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.7752,
+          "lng": -95.41759
+        },
+        {
+          "name": "Westphalia",
+          "type": "passthrough",
+          "day": 1,
+          "lat": 41.7197,
+          "lng": -95.39495
+        },
+        {
+          "name": "Harlan",
+          "type": "overnight",
+          "day": 1,
+          "lat": 41.65509,
+          "lng": -95.31949
+        },
+        {
+          "name": "Elk Horn",
+          "type": "passthrough",
+          "day": 2,
+          "lat": 41.59166,
+          "lng": -95.06032
+        },
+        {
+          "name": "Exira",
+          "type": "meeting",
+          "day": 2,
+          "lat": 41.59053,
+          "lng": -94.87578
+        },
+        {
+          "name": "Guthrie Center",
+          "type": "overnight",
+          "day": 2,
+          "lat": 41.67827,
+          "lng": -94.502
+        },
+        {
+          "name": "Panora",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 41.69165,
+          "lng": -94.36302
+        },
+        {
+          "name": "Yale",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 41.77506,
+          "lng": -94.35501
+        },
+        {
+          "name": "Perry",
+          "type": "meeting",
+          "day": 3,
+          "lat": 41.83865,
+          "lng": -94.10664
+        },
+        {
+          "name": "Ogden",
+          "type": "passthrough",
+          "day": 3,
+          "lat": 42.03917,
+          "lng": -94.031
+        },
+        {
+          "name": "Boone",
+          "type": "overnight",
+          "day": 3,
+          "lat": 42.0597,
+          "lng": -93.88022
+        },
+        {
+          "name": "Gilbert",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 42.10693,
+          "lng": -93.64966
+        },
+        {
+          "name": "Nevada",
+          "type": "meeting",
+          "day": 4,
+          "lat": 42.02277,
+          "lng": -93.45243
+        },
+        {
+          "name": "Colo",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 42.01864,
+          "lng": -93.31531
+        },
+        {
+          "name": "State Center",
+          "type": "passthrough",
+          "day": 4,
+          "lat": 42.01671,
+          "lng": -93.16369
+        },
+        {
+          "name": "Marshalltown",
+          "type": "overnight",
+          "day": 4,
+          "lat": 42.04888,
+          "lng": -92.91227
+        },
+        {
+          "name": "Green Mountain",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.10209,
+          "lng": -92.82054
+        },
+        {
+          "name": "Beaman",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.21971,
+          "lng": -92.82353
+        },
+        {
+          "name": "Grundy Center",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.36165,
+          "lng": -92.76853
+        },
+        {
+          "name": "Morrison",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.34206,
+          "lng": -92.67473
+        },
+        {
+          "name": "Reinbeck",
+          "type": "meeting",
+          "day": 5,
+          "lat": 42.32429,
+          "lng": -92.59935
+        },
+        {
+          "name": "Washburn",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.41048,
+          "lng": -92.26922
+        },
+        {
+          "name": "Gilbertville",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.41771,
+          "lng": -92.21508
+        },
+        {
+          "name": "Jesup",
+          "type": "passthrough",
+          "day": 5,
+          "lat": 42.47505,
+          "lng": -92.06321
+        },
+        {
+          "name": "Independence",
+          "type": "overnight",
+          "day": 5,
+          "lat": 42.46857,
+          "lng": -91.88912
+        },
+        {
+          "name": "Winthrop",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 42.47332,
+          "lng": -91.73433
+        },
+        {
+          "name": "Manchester",
+          "type": "meeting",
+          "day": 6,
+          "lat": 42.48409,
+          "lng": -91.45554
+        },
+        {
+          "name": "Earlville",
+          "type": "passthrough",
+          "day": 6,
+          "lat": 42.48162,
+          "lng": -91.27236
+        },
+        {
+          "name": "Dyersville",
+          "type": "overnight",
+          "day": 6,
+          "lat": 42.48446,
+          "lng": -91.12111
+        },
+        {
+          "name": "Farley",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.4428,
+          "lng": -91.00631
+        },
+        {
+          "name": "Epworth",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.445,
+          "lng": -90.93208
+        },
+        {
+          "name": "Centralia",
+          "type": "passthrough",
+          "day": 7,
+          "lat": 42.47256,
+          "lng": -90.83632
+        },
+        {
+          "name": "Dubuque",
+          "type": "overnight",
+          "day": 7,
+          "lat": 42.50062,
+          "lng": -90.6648
+        }
+      ]
+    }
+  },
+  "notes": "2019 (XLVII): Full pass-through & meeting towns recovered from Wayback snapshots of ragbrai.com 2019 route-inspection pre-ride pages; 2019 formally designated meeting towns (Avoca, Stuart, Chariton, Bloomfield, Salem, Donnellson) so they are typed 'meeting'. Excluded non-town route features: McClelland (optional gravel loop only), Iowa Ag Oasis, Lake Ahquabi State Park, Honey Creek Resort (Karras loop), Geode State Park. Middletown appears on both day 6 (into Burlington) and day 7 (out of Burlington). 2022 (XLIX): Pass-through & meeting towns recovered from Wayback ragbrai.com pre-ride recap pages (days 1-5) and KNEI/KCRG news reports (days 6-7); 2022 also formally labeled meeting towns (Anthon, Newell, Britt, Marble Rock, Lawler, Postville), typed 'meeting'. 2023/2025/2026: pass-through and per-day meeting towns as published. 2025 has no meeting town on days 2 and 6; all other years/days complete with no known gaps. 2026 day 7 attraction stop 'Field of Dreams' (near Dyersville) omitted as it is not a town. Coordinates via OSM Nominatim (first result), rounded to 5 decimals."
+}

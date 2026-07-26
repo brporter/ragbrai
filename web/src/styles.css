@@ -1,0 +1,140 @@
+:root {
+  --panel-bg: rgba(255, 255, 255, 0.96);
+  --panel-fg: #1f2733;
+  --panel-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { overflow: hidden; background: #aadaff; }
+
+.app { position: relative; height: 100vh; width: 100vw; }
+.map { height: 100%; width: 100%; }
+
+/* ---- Splash / errors ---- */
+.splash {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100vh; gap: 0.5rem; color: #1f2733; text-align: center; padding: 2rem;
+}
+.splash .err { color: #b02a2a; }
+
+/* ---- Marker icons ---- */
+.ragbrai-icon { background: none; border: none; }
+.ragbrai-icon .mk-star { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4)); }
+.ragbrai-icon .mk-flag { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35)); }
+.mk-dot {
+  display: block; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.mk-photo {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50% 50% 50% 4px;
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  transform: rotate(-0deg);
+}
+.mk-badge {
+  position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px;
+  padding: 0 4px; border-radius: 9px; background: #222; color: #fff;
+  font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+  border: 1.5px solid #fff;
+}
+
+/* ---- Legend ---- */
+.legend {
+  position: absolute; top: 12px; right: 12px; z-index: 1000;
+  background: var(--panel-bg); color: var(--panel-fg); border-radius: 12px;
+  box-shadow: var(--panel-shadow); padding: 10px 12px; width: 240px;
+  backdrop-filter: blur(4px); max-height: calc(100vh - 24px); overflow: auto;
+}
+.legend-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.legend-head strong { font-size: 15px; letter-spacing: 0.02em; }
+.legend-all {
+  border: 1px solid #ccc; background: #fff; border-radius: 6px; padding: 2px 8px;
+  cursor: pointer; font-size: 12px; color: #333;
+}
+.legend-all:hover { background: #f0f0f0; }
+.legend-years { list-style: none; margin: 0; padding: 0; }
+.legend-years li {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 3px 0;
+}
+.legend-years li.off { opacity: 0.45; }
+.legend-years label { display: flex; align-items: center; gap: 7px; cursor: pointer; flex: 1; min-width: 0; }
+.legend-swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); }
+.legend-year { font-weight: 700; font-size: 13px; }
+.legend-name { font-size: 11px; color: #667; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.legend-only {
+  border: none; background: none; cursor: pointer; font-size: 11px; color: #445;
+  white-space: nowrap; padding: 2px 4px; border-radius: 5px;
+}
+.legend-only:hover { background: #eef; }
+.legend-key {
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid #e2e2e2;
+  display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: #556;
+}
+.key-item { display: inline-flex; align-items: center; gap: 4px; }
+.key-dot { width: 10px; height: 10px; border-radius: 50%; background: #666; border: 2px solid #fff; box-shadow: 0 0 0 1px #bbb; }
+.key-cam { font-size: 12px; }
+
+/* ---- Tooltips ---- */
+.tt-type { color: #778; font-size: 11px; text-transform: capitalize; }
+.tt-count { color: #445; }
+
+/* ---- Photo count badge (bottom-left) ---- */
+.attribution-badge {
+  position: absolute; bottom: 12px; left: 12px; z-index: 1000;
+  background: var(--panel-bg); color: var(--panel-fg); border-radius: 10px;
+  box-shadow: var(--panel-shadow); padding: 6px 12px; font-size: 12px; font-weight: 600;
+}
+
+/* ---- Gallery ---- */
+.gallery-backdrop {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.82);
+  display: flex; align-items: center; justify-content: center; padding: 2vh;
+}
+.gallery {
+  display: flex; flex-direction: column; width: min(1100px, 96vw); height: min(94vh, 900px);
+  background: #14171c; color: #eee; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+}
+.gallery-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 3px solid #888; background: #1b1f26;
+}
+.gallery-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+.gallery-title { font-weight: 700; font-size: 16px; }
+.gallery-sub { margin-left: 8px; font-size: 12px; color: #9aa; text-transform: capitalize; }
+.gallery-count { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #bcc; }
+.gallery-close { border: none; background: #2a2f38; color: #eee; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.gallery-close:hover { background: #3a4150; }
+
+.gallery-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; background: #0d0f13; }
+.gallery-figure { margin: 0; max-height: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+.gallery-figure img { max-height: calc(94vh - 200px); max-width: 100%; object-fit: contain; border-radius: 4px; }
+.gallery-figure figcaption { margin-top: 8px; font-size: 12px; color: #9aa; }
+
+.nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  border: none; background: rgba(0,0,0,0.4); color: #fff; font-size: 34px; line-height: 1;
+  width: 52px; height: 72px; cursor: pointer; border-radius: 8px;
+}
+.nav:hover { background: rgba(0,0,0,0.65); }
+.nav.prev { left: 10px; }
+.nav.next { right: 10px; }
+
+.gallery-strip {
+  display: flex; gap: 6px; padding: 8px; overflow-x: auto; background: #1b1f26; border-top: 1px solid #2a2f38;
+}
+.gallery-strip .thumb {
+  border: none; padding: 0; background: none; cursor: pointer; flex: none;
+  border-radius: 4px; overflow: hidden; outline: 2px solid transparent; outline-offset: 1px;
+}
+.gallery-strip .thumb.active { outline-color: #fff; }
+.gallery-strip .thumb img { display: block; height: 56px; width: 56px; object-fit: cover; opacity: 0.7; }
+.gallery-strip .thumb.active img { opacity: 1; }
+
+@media (max-width: 640px) {
+  .legend { width: 200px; top: 8px; right: 8px; }
+  .gallery { height: 96vh; width: 98vw; }
+  .gallery-figure img { max-height: calc(96vh - 170px); }
+}
