@@ -1,0 +1,6 @@
+node_modules
+dist
+# Photos are delivered to the VM out-of-band (rsync) and bind-mounted at runtime,
+# never baked into the image.
+public/photos
+.playwright-mcp

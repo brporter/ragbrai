@@ -1,10 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Static SPA. `base: "./"` keeps asset URLs relative so the built site can be
-// hosted from any subpath (GitHub Pages project site, S3 prefix, etc.).
+// Static SPA served at bryanporter.com/ragbrai. `base: "/ragbrai/"` makes all
+// asset, data, and photo URLs absolute under that subpath so they resolve
+// correctly both in dev (http://localhost:5173/ragbrai/) and behind Caddy's
+// `handle_path /ragbrai/*` (which strips the prefix before the container).
 export default defineConfig({
-  base: "./",
+  base: "/ragbrai/",
   plugins: [react()],
   server: { port: 5173 },
 });

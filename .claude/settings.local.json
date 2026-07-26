@@ -1,7 +1,26 @@
 {
   "permissions": {
     "allow": [
-      "mcp__plugin_playwright_playwright__browser_navigate"
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "Bash(echo \"---EXIT---$?\")",
+      "Bash(gh repo *)",
+      "Bash(gh api *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(x['type'], x['size'], x['name']\\) for x in d]\")",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(command -v gh hub)",
+      "Bash(curl -s -m 20 https://api.github.com/repos/brporter/brporter.github.io)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\({k:d.get\\(k\\) for k in ['full_name','private','default_branch','size','clone_url','ssh_url','html_url','description','pushed_at','has_pages','language']}, indent=2\\)\\)\")",
+      "Bash(/opt/homebrew/bin/gh api *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(f\\\\\"{x['type']:5} {x['size']:>8} {x['path']}\\\\\"\\) for x in d]\")",
+      "Bash(curl -s -m 25 \"https://api.github.com/repos/brporter/brporter.github.io/git/trees/main?recursive=1\")",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -s -m 25 \"https://api.github.com/repos/brporter/brporter.github.io/contents/\")",
+      "Bash(curl -s -m 25 \"https://api.github.com/repos/brporter/brporter.github.io/branches\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(b['name'], b['commit']['sha']\\) for b in d]\")",
+      "Bash(curl -s -m 25 \"https://api.github.com/repos/brporter/brporter.github.io/commits?per_page=5\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(c['sha'][:10], c['commit']['committer']['date'], c['commit']['message'].splitlines\\(\\)[0]\\) for c in d]\")",
+      "Bash(curl -s -m 25 \"https://api.github.com/repos/brporter/brporter.github.io/pages\")",
+      "Bash(curl -s -m 25 \"https://api.github.com/repos/brporter/brporter.github.io/git/trees/gh-pages?recursive=1\")"
     ]
   }
 }
