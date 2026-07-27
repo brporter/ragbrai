@@ -52,6 +52,10 @@ top-level checklist below.
   `web/public/data/ragbrai.json`), push to `main`. CI rebuilds the image; Watchtower redeploys.
 - **New/changed photos:** re-run `rsync … /opt/ragbrai/photos/`. No image rebuild — nginx
   serves the new files immediately. (Delete-and-resync handles removed photos.)
+- **One-time (orientation fix):** derivatives are now produced with libvips
+  (`brew install vips`), which auto-orients portrait photos. Rebuild them once —
+  `rm -rf web/public/photos && dotnet run -c Release --project SiteBuilder -- <photos-dir>` —
+  then re-`rsync`. `ragbrai.json` is unchanged, so no image rebuild is needed.
 
 ## DNS cutover (retires GitHub Pages for bryanporter.com)
 

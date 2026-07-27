@@ -12,7 +12,7 @@ reads that JSON at runtime. Nothing is computed on a server.
 ```
 ┌────────────┐   sitebuilder (.NET)   ┌──────────────────────┐   Vite build   ┌──────────┐
 │ your photos │ ────────────────────▶ │ web/public/           │ ─────────────▶ │ dist/    │
-│ (HEIC/JPG)  │  EXIF+GPS, sips,      │   data/ragbrai.json   │  React+Leaflet │ (static  │
+│ (HEIC/JPG)  │  EXIF+GPS, vips,      │   data/ragbrai.json   │  React+Leaflet │ (static  │
 │             │  cluster, JSON        │   photos/<year>/*.jpg  │                │  hosting)│
 └────────────┘                        └──────────────────────┘                └──────────┘
 ```
@@ -31,8 +31,10 @@ reads that JSON at runtime. Nothing is computed on a server.
 ## Prerequisites
 
 - **.NET 10 SDK** (`dotnet`).
-- **macOS** — SiteBuilder shells out to `sips` for HEIC→JPEG conversion. (On
-  other platforms, swap `ImageDerivatives` for ImageMagick.)
+- **libvips** — SiteBuilder shells out to the `vips` CLI for HEIC/JPEG→web-JPEG
+  conversion (auto-orients portrait photos, resizes, converts to sRGB, strips
+  metadata). Install with `brew install vips` (macOS) or `apt install libvips-tools`
+  with HEIF support (Linux). This is cross-platform — nothing here is macOS-only.
 - **Node 18+** for the frontend.
 
 ## Build the site

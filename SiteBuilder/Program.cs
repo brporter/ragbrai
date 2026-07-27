@@ -99,9 +99,18 @@ internal static partial class Builder
 
                     if (!opts.NoImages)
                     {
-                        bool w1 = ImageDerivatives.Generate(file, Path.Combine(outDir, largeRel), site.LargeMaxPx, site.JpegQuality, site.StripExifFromDerivatives);
-                        bool w2 = ImageDerivatives.Generate(file, Path.Combine(outDir, thumbRel), site.ThumbMaxPx, site.JpegQuality, site.StripExifFromDerivatives);
-                        if (w1 || w2) Interlocked.Increment(ref generated);
+                        string largeAbs = Path.Combine(outDir, largeRel);
+                        string thumbAbs = Path.Combine(outDir, thumbRel);
+                        // Only stage/convert when a derivative is actually missing (idempotent).
+                        if (!File.Exists(largeAbs) || !File.Exists(thumbAbs))
+                        {
+                            // Stage the source locally once: libheif's random seeks fail when
+                            // reading HEIC directly off the OneDrive filesystem.
+                            using var staged = ImageDerivatives.StageLocal(file);
+                            bool w1 = ImageDerivatives.Generate(staged.Path, largeAbs, site.LargeMaxPx, site.JpegQuality, site.StripExifFromDerivatives);
+                            bool w2 = ImageDerivatives.Generate(staged.Path, thumbAbs, site.ThumbMaxPx, site.JpegQuality, site.StripExifFromDerivatives);
+                            if (w1 || w2) Interlocked.Increment(ref generated);
+                        }
                     }
 
                     if (meta.Taken is null) Interlocked.Increment(ref counters.NoTime);
