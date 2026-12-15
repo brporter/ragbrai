@@ -47,6 +47,11 @@ top-level checklist below.
 
 ## Ongoing updates
 
+Manual CI builds publish a SHA tag unless `publish_latest` is selected on
+`main`. For a controlled window, set `RAGBRAI_IMAGE` to the reviewed digest and
+`RAGBRAI_WATCHTOWER=false`, then pull and recreate only `ragbrai`. Verify map
+data revalidation and one photo with the existing read-only bind mount.
+
 - **Site/app or data change:** regenerate locally if data changed
   (`dotnet run --project SiteBuilder -- <photos-dir>`), commit `web/` (incl. the updated
   `web/public/data/ragbrai.json`), push to `main`. CI rebuilds the image; Watchtower redeploys.
