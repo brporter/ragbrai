@@ -1,6 +1,6 @@
 # RAGBRAI static-site image. Multi-stage: build the Vite app, then serve it with
 # nginx. Photos are NOT baked in — they are bind-mounted from the VM at runtime
-# (see deploy/vm/docker-compose.yml), so this image stays small.
+# (see brporter/shared applications/ragbrai), so this image stays small.
 #
 # Build context is the web/ directory:  docker build -f web/Dockerfile web
 
