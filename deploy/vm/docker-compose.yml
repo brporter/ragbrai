@@ -7,8 +7,15 @@
 # - Photos are NOT in the image — bind-mount them read-only from the VM. Deliver
 #   them once with:  rsync -avz --delete web/public/photos/ <vm>:/opt/ragbrai/photos/
 # - Watchtower redeploys automatically when CI pushes a new :latest to GHCR.
+x-log: &bounded
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "2"
+
 services:
   ragbrai:
+    logging: *bounded
     image: ${RAGBRAI_IMAGE:-ghcr.io/brporter/ragbrai:latest}
     restart: unless-stopped
     labels:
