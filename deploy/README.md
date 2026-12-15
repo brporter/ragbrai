@@ -1,8 +1,7 @@
 # Deploying the RAGBRAI map to shell.betaporter.dev
 
 The RAGBRAI photo map is served at **https://bryanporter.com/ragbrai/** by a small
-nginx container (`ragbrai`) on the VM, behind the shared Caddy edge. It follows the
-same GHCR + Watchtower pattern as Phosphor / OneBigHead — with one twist: the
+nginx container (`ragbrai`) on the VM, behind the shared Caddy edge. The
 **photos are not in the image**. They are delivered to the VM by `rsync` and
 bind-mounted read-only, so the image stays ~90 MB and the ~916 MB of photos never
 enter the registry.
@@ -12,49 +11,18 @@ bryanporter.com/ragbrai/*  ──Caddy handle_path (strips /ragbrai)──▶  r
                                                                        └─ /photos ← /opt/ragbrai/photos (ro bind mount)
 ```
 
-## Image build (automatic, in CI)
+## Image releases
 
-Repo `github.com/brporter/ragbrai`. On push to `main` (touching `web/**`) the
-workflow `.github/workflows/deploy.yml` builds `web/Dockerfile` and pushes
-`ghcr.io/brporter/ragbrai:latest` + `:<sha>`. Watchtower on the VM redeploys within
-~5 min. The image needs only the committed frontend source and
-`web/public/data/ragbrai.json` (committed, 200 KB) — no photos.
+CI publishes image candidates to GHCR. Copy the digest from the successful
+workflow summary into `ragbrai.ragbrai` in [shared/images.json](https://github.com/brporter/shared/blob/main/images.json).
+Merge a separate PR there to deploy. Publishing a tag leaves production unchanged.
+[Shared](https://github.com/brporter/shared) owns production Compose files, routes and rollback.
 
-**One-time:** after the first CI push, make the GHCR package
-`ghcr.io/brporter/ragbrai` **public** (Package settings → Change visibility) so the
-VM can pull anonymously.
-
-## First-time VM setup (run on shell.betaporter.dev)
-
-```sh
-# 1. Deliver the photos (from your Mac, in the photo-story repo root)
-rsync -avz --delete web/public/photos/  brporter@shell.betaporter.dev:/opt/ragbrai/photos/
-
-# 2. On the VM: install the stack
-sudo mkdir -p /opt/ragbrai
-sudo rsync -a deploy/vm/  /opt/ragbrai/          # or scp deploy/vm/docker-compose.yml there
-cd /opt/ragbrai && sudo docker compose up -d      # pulls ghcr.io/brporter/ragbrai:latest
-
-# 3. Add the Caddy site block (already in shared-infra/Caddyfile), then reload
-sudo cp ~/projects/shared-infra/Caddyfile /opt/shared/Caddyfile
-cd /opt/shared && sudo docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
-```
-
-The `bryanporter.com` block in `shared-infra/Caddyfile` routes `/ragbrai/*` here and
-everything else to the `bryanporter` container (see `../../brporter.github.io/deploy`).
-It also needs the `bryanporter` container running and DNS pointed at the VM — see the
-top-level checklist below.
-
-## Ongoing updates
-
-Manual CI builds publish a SHA tag unless `publish_latest` is selected on
-`main`. For a controlled window, set `RAGBRAI_IMAGE` to the reviewed digest and
-`RAGBRAI_WATCHTOWER=false`, then pull and recreate only `ragbrai`. Verify map
-data revalidation and one photo with the existing read-only bind mount.
+Upload photos with `rsync -avz web/public/photos/ shell.betaporter.dev:/opt/ragbrai/photos/`. Verify the JSON and a photo after each release.
 
 - **Site/app or data change:** regenerate locally if data changed
   (`dotnet run --project SiteBuilder -- <photos-dir>`), commit `web/` (incl. the updated
-  `web/public/data/ragbrai.json`), push to `main`. CI rebuilds the image; Watchtower redeploys.
+  `web/public/data/ragbrai.json`), push to `main`. CI publishes a new candidate.
 - **New/changed photos:** re-run `rsync … /opt/ragbrai/photos/`. No image rebuild — nginx
   serves the new files immediately. (Delete-and-resync handles removed photos.)
 - **One-time (orientation fix):** derivatives are now produced with libvips

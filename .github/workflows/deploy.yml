@@ -2,8 +2,7 @@
 # Mirrors the Phosphor / OneBigHead pattern:
 #   1. Build the image (Vite → nginx)
 #   2. Push :<sha> and :latest to ghcr.io/brporter/ragbrai
-#   3. Watchtower on shell.betaporter.dev picks up :latest within ~5 min and
-#      recreates the `ragbrai` container (see deploy/vm/docker-compose.yml)
+# Production promotion requires a separate merged PR in brporter/shared.
 #
 # Photos are NOT in this image — they live on the VM (bind-mounted read-only) and
 # are delivered by rsync, so the image only needs the committed frontend source
@@ -12,7 +11,7 @@
 # No repository secrets required; the ghcr.io push uses the automatic GITHUB_TOKEN.
 # The ghcr.io/brporter/ragbrai package must be made PUBLIC once (the VM pulls anonymously).
 
-name: Deploy to Production
+name: Publish container images
 
 on:
   push:
@@ -61,6 +60,9 @@ jobs:
             -t "$IMAGE_TAG" \
             -f web/Dockerfile web
           docker push "$IMAGE_TAG"
+          digest=$(docker buildx imagetools inspect "$IMAGE_NAME:$GITHUB_SHA" --format '{{.Manifest.Digest}}')
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "$IMAGE_NAME@$digest" >> "$GITHUB_STEP_SUMMARY"
           if [ "$PUBLISH_LATEST" = true ]; then
             IMAGE_LATEST="${IMAGE_NAME}:latest"
             docker tag "$IMAGE_TAG" "$IMAGE_LATEST"
@@ -70,10 +72,10 @@ jobs:
           echo "IMAGE_TAG=$IMAGE_TAG" >> "$GITHUB_ENV"
           echo "LATEST_UPDATED=$PUBLISH_LATEST" >> "$GITHUB_ENV"
 
-      - name: Deployment summary
+      - name: Publication summary
         run: |
           {
-            echo "## RAGBRAI deployment"
+            echo "## RAGBRAI publication"
             echo ""
             echo "| Resource | Value |"
             echo "|----------|-------|"
