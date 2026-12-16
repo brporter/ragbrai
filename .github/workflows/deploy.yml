@@ -1,85 +1,38 @@
-# Build the RAGBRAI static-site container image and publish it to GHCR.
-# Mirrors the Phosphor / OneBigHead pattern:
-#   1. Build the image (Vite → nginx)
-#   2. Push :<sha> and :latest to ghcr.io/brporter/ragbrai
-# Production promotion requires a separate merged PR in brporter/shared.
-#
-# Photos are NOT in this image — they live on the VM (bind-mounted read-only) and
-# are delivered by rsync, so the image only needs the committed frontend source
-# and web/public/data/ragbrai.json.
-#
-# No repository secrets required; the ghcr.io push uses the automatic GITHUB_TOKEN.
-# The ghcr.io/brporter/ragbrai package must be made PUBLIC once (the VM pulls anonymously).
-
-name: Publish container images
-
+name: Publish
 on:
   push:
     branches: [main]
-    paths:
-      - "web/**"
-      - ".github/workflows/deploy.yml"
-  workflow_dispatch:
-    inputs:
-      publish_latest:
-        description: Update latest from main during an approved release window
-        type: boolean
-        default: false
-
-concurrency:
-  group: production-deploy
-  cancel-in-progress: false
-
-env:
-  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/ragbrai
-
 permissions:
   contents: read
-  packages: write
-
 jobs:
-  deploy:
+  merge:
+    name: Confirm merged PR
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+      - uses: actions/github-script@v8
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push Docker image
-        env:
-          PUBLISH_LATEST: ${{ github.event_name == 'push' || (github.ref == 'refs/heads/main' && inputs.publish_latest) }}
-        run: |
-          IMAGE_TAG="${IMAGE_NAME}:${{ github.sha }}"
-
-          docker build --platform linux/amd64 \
-            -t "$IMAGE_TAG" \
-            -f web/Dockerfile web
-          docker push "$IMAGE_TAG"
-          digest=$(docker buildx imagetools inspect "$IMAGE_NAME:$GITHUB_SHA" --format '{{.Manifest.Digest}}')
-          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
-          echo "$IMAGE_NAME@$digest" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$PUBLISH_LATEST" = true ]; then
-            IMAGE_LATEST="${IMAGE_NAME}:latest"
-            docker tag "$IMAGE_TAG" "$IMAGE_LATEST"
-            docker push "$IMAGE_LATEST"
-          fi
-
-          echo "IMAGE_TAG=$IMAGE_TAG" >> "$GITHUB_ENV"
-          echo "LATEST_UPDATED=$PUBLISH_LATEST" >> "$GITHUB_ENV"
-
-      - name: Publication summary
-        run: |
-          {
-            echo "## RAGBRAI publication"
-            echo ""
-            echo "| Resource | Value |"
-            echo "|----------|-------|"
-            echo "| Image | $IMAGE_TAG |"
-            echo "| Latest updated | $LATEST_UPDATED |"
-            echo "| Commit | ${{ github.sha }} |"
-          } >> "$GITHUB_STEP_SUMMARY"
+          script: |
+            const {data} = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+              ...context.repo, commit_sha: context.sha
+            })
+            const pr = data.find(p => p.merged_at && p.base.ref === 'main' &&
+              p.base.repo.full_name === process.env.GITHUB_REPOSITORY && p.merge_commit_sha === context.sha)
+            if (!pr) throw Error('Only a merged main PR can publish images.')
+            const {data: checks} = await github.rest.checks.listForRef({
+              ...context.repo, ref: pr.head.sha, check_name: 'Verify', filter: 'latest'
+            })
+            if (!checks.check_runs.some(run => run.app?.slug === 'github-actions' && run.conclusion === 'success')) {
+              throw Error('Missing successful Verify check on the merged PR head.')
+            }
+  publish:
+    needs: merge
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/image.yml
+    with:
+      publish: true

@@ -16,14 +16,24 @@ public sealed class ProgressBar : IDisposable
     private int _lastLineLength;
     private bool _firstDraw = true;
 
+    private readonly Func<int> _width;
+    private readonly Action<bool> _cursor;
+
     public ProgressBar(long total)
+        : this(total, !Console.IsOutputRedirected, () => Console.WindowWidth, visible => Console.CursorVisible = visible)
     {
+    }
+
+    internal ProgressBar(long total, bool interactive, Func<int> width, Action<bool> cursor)
+    {
+        _width = width;
+        _cursor = cursor;
         _total = Math.Max(total, 0);
         // Interactive only when we own the terminal and it isn't redirected.
-        _interactive = !Console.IsOutputRedirected;
+        _interactive = interactive;
         if (_interactive)
         {
-            try { Console.CursorVisible = false; } catch { /* not a real console */ }
+            try { _cursor(false); } catch { /* not a real console */ }
         }
     }
 
@@ -102,17 +112,17 @@ public sealed class ProgressBar : IDisposable
 
     public TimeSpan Elapsed => _elapsed.Elapsed;
 
-    private static int SafeWidth()
+    private int SafeWidth()
     {
         try
         {
-            int w = Console.WindowWidth;
+            int w = _width();
             return w > 20 ? w : 80;
         }
         catch { return 80; }
     }
 
-    private static string FormatTime(TimeSpan t)
+    internal static string FormatTime(TimeSpan t)
     {
         if (t.TotalHours >= 1) return $"{(int)t.TotalHours}:{t.Minutes:00}:{t.Seconds:00}";
         return $"{t.Minutes:00}:{t.Seconds:00}";
@@ -123,7 +133,7 @@ public sealed class ProgressBar : IDisposable
         if (_interactive)
         {
             Console.Write('\n');
-            try { Console.CursorVisible = true; } catch { }
+            try { _cursor(true); } catch { }
         }
     }
 }

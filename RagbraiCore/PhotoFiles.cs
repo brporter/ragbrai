@@ -14,7 +14,11 @@ public static class PhotoFiles
     /// <paramref name="excludeUnder"/> (e.g. the output tree). Inaccessible
     /// directories are ignored. Emits a lightweight scan progress line to a TTY.
     /// </summary>
-    public static List<string> EnumeratePhotos(string source, HashSet<string> extensions, string? excludeUnder)
+    public static List<string> EnumeratePhotos(string source, HashSet<string> extensions, string? excludeUnder) =>
+        EnumeratePhotos(source, extensions, excludeUnder, Console.IsOutputRedirected ? null : Console.Out);
+
+    internal static List<string> EnumeratePhotos(
+        string source, HashSet<string> extensions, string? excludeUnder, TextWriter? progress)
     {
         var opts = new EnumerationOptions
         {
@@ -33,8 +37,8 @@ public static class PhotoFiles
             if (extensions.Contains(Path.GetExtension(path)))
                 list.Add(path);
 
-            if ((seen & 0x3FF) == 0 && !Console.IsOutputRedirected)
-                Console.Write($"\rScanning for photos… {seen:N0} files, {list.Count:N0} match");
+            if ((seen & 0x3FF) == 0 && progress is not null)
+                progress.Write($"\rScanning for photos… {seen:N0} files, {list.Count:N0} match");
         }
         return list;
     }

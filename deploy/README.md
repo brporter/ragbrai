@@ -13,16 +13,13 @@ bryanporter.com/ragbrai/*  ──Caddy handle_path (strips /ragbrai)──▶  r
 
 ## Image releases
 
-CI publishes image candidates to GHCR. Copy the digest from the successful
-workflow summary into `ragbrai.ragbrai` in [shared/images.json](https://github.com/brporter/shared/blob/main/images.json).
-Merge a separate PR there to deploy. Publishing a tag leaves production unchanged.
-[Shared](https://github.com/brporter/shared) owns production Compose files, routes and rollback.
+After a verified PR merges into main, CI publishes `ghcr.io/brporter/ragbrai` with the merge SHA and `latest` tags. Use the digest in the workflow summary for a reproducible release.
 
 Upload photos with `rsync -avz web/public/photos/ shell.betaporter.dev:/opt/ragbrai/photos/`. Verify the JSON and a photo after each release.
 
 - **Site/app or data change:** regenerate locally if data changed
   (`dotnet run --project SiteBuilder -- <photos-dir>`), commit `web/` (incl. the updated
-  `web/public/data/ragbrai.json`), push to `main`. CI publishes a new candidate.
+  `web/public/data/ragbrai.json`), merge the PR into `main`. CI publishes a new candidate.
 - **New/changed photos:** re-run `rsync … /opt/ragbrai/photos/`. No image rebuild — nginx
   serves the new files immediately. (Delete-and-resync handles removed photos.)
 - **One-time (orientation fix):** derivatives are now produced with libvips
