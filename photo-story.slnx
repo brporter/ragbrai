@@ -2,4 +2,5 @@
   <Project Path="RagbraiCore/RagbraiCore.csproj" />
   <Project Path="RagbraiSorter/RagbraiSorter.csproj" />
   <Project Path="SiteBuilder/SiteBuilder.csproj" />
+  <Project Path="Tests/Tests.csproj" />
 </Solution>

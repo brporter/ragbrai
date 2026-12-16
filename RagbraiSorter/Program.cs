@@ -142,7 +142,7 @@ internal static class Runner
         if (match is null) { Interlocked.Increment(ref stats.OutOfRange); return; }
 
         string destDir = Path.Combine(output, match.FolderName);
-        var outcome = CopyIdempotent(file, destDir, dryRun);
+        var outcome = CopyIdempotent(file, destDir, dryRun, File.Exists, File.SetCreationTimeUtc);
 
         switch (outcome)
         {
@@ -156,7 +156,7 @@ internal static class Runner
         }
     }
 
-    private enum CopyOutcome { Copied, AlreadyPresent }
+    internal enum CopyOutcome { Copied, AlreadyPresent }
 
     /// <summary>
     /// Copy <paramref name="source"/> into <paramref name="destDir"/> without
@@ -165,7 +165,8 @@ internal static class Runner
     ///   * destination exists, same bytes  -> skip (already done)
     ///   * destination exists, diff bytes  -> copy under a content-hashed name
     /// </summary>
-    private static CopyOutcome CopyIdempotent(string source, string destDir, bool dryRun)
+    internal static CopyOutcome CopyIdempotent(string source, string destDir, bool dryRun,
+        Func<string, bool> exists, Action<string, DateTime> setCreationTimeUtc)
     {
         string name = Path.GetFileNameWithoutExtension(source);
         string ext = Path.GetExtension(source);
@@ -178,7 +179,7 @@ internal static class Runner
         {
             string candidate = tagged ?? primary;
 
-            if (File.Exists(candidate))
+            if (exists(candidate))
             {
                 if (PhotoFiles.SameContent(source, candidate))
                     return CopyOutcome.AlreadyPresent;      // identical copy already here
@@ -211,7 +212,7 @@ internal static class Runner
             try
             {
                 File.SetLastWriteTimeUtc(candidate, File.GetLastWriteTimeUtc(source));
-                File.SetCreationTimeUtc(candidate, File.GetCreationTimeUtc(source));
+                setCreationTimeUtc(candidate, File.GetCreationTimeUtc(source));
             }
             catch { /* timestamp preservation is best-effort */ }
 
